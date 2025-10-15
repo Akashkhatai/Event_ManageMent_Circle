@@ -10,7 +10,7 @@ export const getEvents = async (req, res) => {
   }
 };
 
-// 🟢 Get single event by ID
+//  Get single event by ID
 export const getEventById = async (req, res) => {
   try {
     const event = await Event.findById(req.params.id);
@@ -21,7 +21,7 @@ export const getEventById = async (req, res) => {
   }
 };
 
-// 🟢 Create new event
+//  Create new event
 export const createEvent = async (req, res) => {
   try {
     const { name, date, totalSeats, location, description } = req.body;
@@ -49,7 +49,7 @@ export const createEvent = async (req, res) => {
   }
 };
 
-// 🟢 Delete event
+//  Delete event
 export const deleteEvent = async (req, res) => {
   try {
     const event = await Event.findByIdAndDelete(req.params.id);
