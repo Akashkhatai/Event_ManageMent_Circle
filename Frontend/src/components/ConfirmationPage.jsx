@@ -25,7 +25,7 @@ const ConfirmationPage = () => {
   return (
     <div className="max-w-md mx-auto mt-10 p-6 bg-green-50 rounded-2xl shadow-lg border border-green-200">
       <h2 className="text-2xl font-bold text-green-700 mb-4 text-center">
-        🎉 Booking Confirmed!
+         Booking Confirmed!
       </h2>
 
       <div className="space-y-3 text-gray-800">

@@ -47,7 +47,7 @@ const BookingForm = () => {
     <div className="min-h-screen bg-gradient-to-br from-indigo-100 to-blue-200 flex items-center justify-center py-10 px-4">
       <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-2xl">
         <h2 className="text-3xl font-bold text-center mb-6 text-indigo-700">
-          🎟 Book Seats for {event.name}
+           Book Seats for {event.name}
         </h2>
 
         <form onSubmit={handleBooking} className="space-y-5">

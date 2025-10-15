@@ -1,0 +1,144 @@
+->Event Management Circle
+
+Event Management Circle is a full-stack MERN (MongoDB, Express, React, Node.js) application that lets users create, manage, and book events in a simple, modern, and responsive interface.
+
+Users can browse upcoming events, add their own events, and book seats instantly.
+It’s designed with React + Tailwind CSS for a clean, minimal look — and powered by a fast Node.js + Express backend with MongoDB as the database.
+
+-> Key Features
+
+# View a list of all upcoming events
+# Add new events (with name, date, location, seat count, and description)
+# Book seats for any available event
+# Receive instant booking confirmation
+# Dynamic data storage using MongoDB
+# Responsive UI built with Tailwind CSS
+# Includes a custom header, footer, and static pages (About, Contact, Privacy Policy)
+
+-> Tech Stack
+
+Frontend:
+
+React (Vite)
+
+React Router DOM
+
+Axios
+
+Tailwind CSS
+
+Backend:
+
+Node.js
+
+Express.js
+
+MongoDB (Mongoose)
+
+CORS
+
+Dotenv
+
+Joi (for input validation)
+
+📁 Folder Structure
+Booking_Event/
+│
+├── Backend/
+│   ├── models/          → Mongoose models (Event, Booking)
+│   ├── routes/          → Express routes (event, booking)
+│   ├── config/          → MongoDB connection setup
+│   ├── server.js        → Main backend entry point
+│   ├── seed.js          → Optional script to add sample data
+│   ├── .env             → Environment variables (PORT, MONGO_URI)
+│
+├── Frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Header.jsx
+│   │   │   ├── Footer.jsx
+│   │   │   ├── EventList.jsx
+│   │   │   ├── BookingForm.jsx
+│   │   │   ├── ConfirmationPage.jsx
+│   │   │   ├── AddEvent.jsx
+│   │   │   ├── About.jsx
+│   │   │   ├── Contact.jsx
+│   │   │   ├── PrivacyPolicy.jsx
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   ├── package.json
+│
+└── README.md
+
+-> How to Set It Up
+1 Clone the Repository
+git clone https://github.com/your-username/Event-Management-Circle.git
+cd Event-Management-Circle
+
+2️ Install Backend Dependencies
+cd Backend
+npm install
+
+3️ Install Frontend Dependencies
+cd ../Frontend
+npm install
+
+🔧 Environment Setup
+
+Create a .env file inside your Backend folder and add the following:
+
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/event_booking_db
+
+▶ Run the Project
+Start Backend:
+cd Backend
+npm run dev
+
+Start Frontend:
+cd ../Frontend
+npm run dev
+
+
+Now open your browser and go to:
+-> http://localhost:5173
+
+-> How It Works
+
+The backend (server.js) connects to MongoDB and exposes REST APIs for events and bookings.
+
+The frontend (React + Tailwind) fetches event data via Axios and displays it beautifully.
+
+When a user books seats, the data is sent to the backend, which updates MongoDB and returns a confirmation.
+
+The About, Contact, and Privacy Policy pages provide basic information about the project.
+
+📸 Main Pages
+
+Home / Events: Browse all upcoming events
+
+Add Event: Add new events easily
+
+Booking Page: Book seats for an event
+
+Confirmation Page: See your booking details
+
+About / Contact / Privacy Policy: Informational pages
+
+->Future Enhancements
+
+* Add user login and registration (authentication)
+* Create an admin panel for managing all events
+* Generate booking QR codes for attendees
+* Add a visual seat map with real-time selection
+
+👨 Developer
+
+Akash: Akash Khatai
+Email:akashkhatai044@gmail.com.com
+
+ GitHub: https://github.com/your-username
+
+-> License
+
+This project is open-source.
