@@ -1,11 +1,18 @@
 import axios from "axios";
 
-const API = axios.create({ baseURL: "http://localhost:5000/api" });
+const API_URL = "http://localhost:5000/api";
 
+// Get all events
+export const getEvents = () => axios.get(`${API_URL}/events`);
 
+// Get single event
+export const getEventById = (id) => axios.get(`${API_URL}/events/${id}`);
 
-export const getEvents = () => API.get("/events");
-export const getEventById = (id) => API.get(`/events/${id}`);
-export const addEvent = (data) => API.post("/events", data);
-export const deleteEvent = (id) => API.delete(`/events/${id}`);
-export const bookSeats = (data) => API.post("/bookings", data);
+// Add new event
+export const addEvent = (data) => axios.post(`${API_URL}/events`, data);
+
+// Book seats
+export const bookSeats = (data) => axios.post(`${API_URL}/bookings`, data);
+
+// Delete event
+export const deleteEvent = (id) => axios.delete(`${API_URL}/events/${id}`);

@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { bookSeats } from "../services/api";
-import axios from "axios";
+import { bookSeats, getEventById } from "../services/api";
 
 const BookingForm = () => {
   const { state } = useLocation();
@@ -12,113 +11,104 @@ const BookingForm = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-
-
+  // Fetch event data
   useEffect(() => {
     const fetchEvent = async () => {
-      if (!selectedEvent) return;
-      const res = await axios.get(
-        `http://localhost:5000/api/events/${selectedEvent._id}`
-      );
-      setEvent(res.data);
+      if (!selectedEvent?._id) return;
+      try {
+        const res = await getEventById(selectedEvent._id);
+        setEvent(res.data);
+      } catch (err) {
+        console.error("Error loading event:", err);
+      }
     };
     fetchEvent();
   }, [selectedEvent]);
 
-  const handleSeatSelect = (seat) => {
+  const handleSeatSelect = (num) => {
+    if (event.bookedSeatNumbers.includes(num)) return; // cannot select booked
     setSelectedSeats((prev) =>
-      prev.includes(seat)
-        ? prev.filter((s) => s !== seat)
-        : [...prev, seat]
+      prev.includes(num)
+        ? prev.filter((s) => s !== num)
+        : [...prev, num]
     );
   };
 
-
-
-
-
-  const handleBooking = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!userId || selectedSeats.length === 0)
-      return alert("Please enter a User ID and select at least one seat.");
+    if (!userId || selectedSeats.length === 0) {
+      alert("Please enter your ID and select at least one seat.");
+      return;
+    }
 
     setLoading(true);
     try {
-      const res = await bookSeats({
-        userId,
+      await bookSeats({
         eventId: event._id,
-        seatsBooked: selectedSeats.length,
+        userId,
+        seats: selectedSeats,
       });
-      navigate("/confirmation", { state: { booking: res.data.booking } });
+      alert("Booking successful!");
+      navigate("/confirmation", {
+        state: { event, selectedSeats, userId },
+      });
     } catch (err) {
+      console.error("Booking error:", err);
       alert("Booking failed. Try again.");
     } finally {
       setLoading(false);
     }
   };
 
-  if (!event) return <p className="text-center mt-10">Loading event...</p>;
+  if (!event)
+    return <p className="text-center text-gray-300">Loading event...</p>;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-100 to-blue-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center p-4 transition-colors duration-500">
-      <div className="bg-white/90 dark:bg-gray-800/80 backdrop-blur-lg shadow-2xl rounded-2xl p-8 max-w-md w-full border border-gray-200 dark:border-gray-700 transition-all duration-500">
-        <h2 className="text-2xl font-bold text-center mb-6 text-indigo-700 dark:text-indigo-400">
+    <div className="min-h-screen flex items-center justify-center bg-gray-900 text-white px-4">
+      <div className="bg-gray-800 p-6 rounded-2xl shadow-lg w-full max-w-lg">
+        <h2 className="text-2xl font-bold text-center mb-6">
           Book Seats for {event.name}
         </h2>
-
-        <form onSubmit={handleBooking} className="space-y-5">
-          {/* User ID Input */}
-
-
-
-          <div>
-            <label className="block text-gray-700 dark:text-gray-200 font-medium mb-1">
-              User ID
-            </label>
-            <input
-              type="text"
-              value={userId}
-              onChange={(e) => setUserId(e.target.value)}
-              placeholder="Enter your name or ID"
-              className="w-full p-2 border rounded-md bg-gray-50 dark:bg-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              required
-            />
-          </div>
-
-          {/* Seat Selection */}
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <input
+            type="text"
+            placeholder="Enter your name or ID"
+            value={userId}
+            onChange={(e) => setUserId(e.target.value)}
+            className="w-full p-2 rounded-md bg-gray-700 text-white border border-gray-600 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+          />
 
           <div>
-            <label className="block text-gray-700 dark:text-gray-200 font-medium mb-2">
-              Select Your Seats:
-            </label>
+            <p className="mb-2 font-semibold">Select Your Seats:</p>
             <div className="grid grid-cols-8 gap-2">
-              {Array.from({ length: event.totalSeats }, (_, i) => i + 1).map(
-                (seat) => (
+              {Array.from({ length: event.totalSeats }, (_, i) => i + 1).map((num) => {
+                const isBooked = event.bookedSeatNumbers.includes(num);
+                const isSelected = selectedSeats.includes(num);
+                return (
                   <button
                     type="button"
-                    key={seat}
-                    onClick={() => handleSeatSelect(seat)}
-                    className={`p-2 text-sm rounded-md border font-medium transition
-                      ${
-                        selectedSeats.includes(seat)
-                          ? "bg-green-500 text-white border-green-600"
-                          : "bg-gray-200 dark:bg-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600"
-                      }`}
+                    key={num}
+                    onClick={() => handleSeatSelect(num)}
+                    disabled={isBooked}
+                    className={`p-2 rounded-md text-sm font-semibold transition-colors ${
+                      isBooked
+                        ? "bg-red-600 cursor-not-allowed opacity-70"
+                        : isSelected
+                        ? "bg-green-500"
+                        : "bg-gray-600 hover:bg-gray-500"
+                    }`}
                   >
-                    {seat}
+                    {num}
                   </button>
-                )
-              )}
+                );
+              })}
             </div>
           </div>
 
-          {/* Submit Button */}
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2 mt-4 rounded-md text-white font-semibold
-            bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700
-            disabled:opacity-50 transition duration-300"
+            className="w-full py-2 rounded-md bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-90 disabled:opacity-50"
           >
             {loading ? "Booking..." : "Confirm Booking"}
           </button>

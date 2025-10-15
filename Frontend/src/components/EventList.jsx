@@ -34,33 +34,32 @@ const EventList = () => {
 
   if (loading)
     return (
-      <div className="flex justify-center items-center h-screen text-lg font-semibold text-gray-400">
+      <div className="flex justify-center items-center h-screen text-lg font-semibold text-gray-300">
         Loading events...
       </div>
     );
 
   return (
-    <div className="min-h-screen bg-black text-gray-200 py-10 px-6">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 to-black text-gray-100 py-10 px-6">
       <div className="max-w-6xl mx-auto">
         {/* Header Section */}
         <div className="flex flex-col sm:flex-row justify-between items-center mb-10">
-          <h1 className="text-3xl font-extrabold flex items-center gap-2 text-white">
-            Upcoming <span className="text-teal-400">Events</span>
+          <h1 className="text-3xl font-extrabold flex items-center gap-2">
+            Upcoming{" "}
+            <span className="text-teal-400 transition-colors">Events</span>
           </h1>
 
           <button
             onClick={() => navigate("/add")}
-            className="px-5 py-2.5 rounded-lg shadow-md bg-teal-600 hover:bg-teal-700 text-white font-medium transition-all"
+            className="px-5 py-2.5 rounded-lg shadow-md transition-all font-medium bg-teal-600 hover:bg-teal-700 text-white"
           >
-            Add Event
+            ➕ Add Event
           </button>
         </div>
 
         {/* Event Cards */}
-
-
         {events.length === 0 ? (
-          <p className="text-center text-lg text-gray-500">
+          <p className="text-center text-lg text-gray-400">
             No events available. Try adding one!
           </p>
         ) : (
@@ -68,16 +67,14 @@ const EventList = () => {
             {events.map((event) => (
               <div
                 key={event._id}
-                className="group p-6 rounded-2xl bg-gray-900 border border-gray-800 shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden"
+                className="group p-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden border border-gray-800 bg-gray-900 hover:bg-gray-800"
               >
-                {/* Header: Name + Delete */}
-                
                 <div className="flex justify-between items-start mb-3">
                   <div>
                     <h2 className="text-xl font-semibold text-gray-100 group-hover:text-teal-400 transition">
                       {event.name}
                     </h2>
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-gray-400">
                       {new Date(event.date).toLocaleDateString()}
                     </p>
                   </div>
@@ -87,37 +84,36 @@ const EventList = () => {
                       e.stopPropagation();
                       handleDelete(event._id);
                     }}
-                    className="text-xs px-3 py-1.5 rounded-md bg-gray-800 text-red-400 hover:bg-red-500 hover:text-white font-medium transition"
+                    className="text-xs px-3 py-1.5 rounded-md font-medium transition-colors bg-gray-800 text-red-400 hover:bg-red-500 hover:text-white"
                     title="Delete Event"
                   >
                     Delete
                   </button>
                 </div>
 
-                {/* Event Info */}
                 <div
                   onClick={() => navigate("/book", { state: { event } })}
                   className="cursor-pointer space-y-2"
                 >
                   <p className="text-gray-300">
-                    -> <span className="font-medium">{event.location}</span>
+                    → <span className="font-medium">{event.location}</span>
                   </p>
 
                   <p className="text-sm text-gray-400">
                     Seats:{" "}
-                    <span className="text-teal-400 font-medium">
+                    <span className="font-medium text-teal-400">
                       {event.bookedSeats}
                     </span>{" "}
                     / {event.totalSeats}
                   </p>
 
-                  <p className="text-sm leading-relaxed text-gray-400">
+                  <p className="text-sm leading-relaxed text-gray-300">
                     {event.description || "No description available."}
                   </p>
                 </div>
 
-                {/* Hover Glow Border */}
-                <div className="absolute inset-0 border-2 border-transparent rounded-2xl group-hover:border-teal-500 transition-all duration-300 pointer-events-none"></div>
+                {/* Hover Border Accent */}
+                <div className="absolute inset-0 border-2 border-transparent rounded-2xl transition-all duration-300 pointer-events-none group-hover:border-teal-500"></div>
               </div>
             ))}
           </div>
