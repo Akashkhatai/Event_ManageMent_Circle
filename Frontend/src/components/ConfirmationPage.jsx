@@ -10,9 +10,10 @@ const ConfirmationPage = () => {
     return (
       <div className="text-center mt-10">
         <h2 className="text-xl font-semibold text-gray-700">
-          ⚠️ No booking data found.
+          No booking data found.
         </h2>
         <button
+        
           onClick={() => navigate("/")}
           className="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
         >
@@ -20,12 +21,14 @@ const ConfirmationPage = () => {
         </button>
       </div>
     );
+
   }
 
   return (
     <div className="max-w-md mx-auto mt-10 p-6 bg-green-50 rounded-2xl shadow-lg border border-green-200">
       <h2 className="text-2xl font-bold text-green-700 mb-4 text-center">
          Booking Confirmed!
+
       </h2>
 
       <div className="space-y-3 text-gray-800">
@@ -45,6 +48,7 @@ const ConfirmationPage = () => {
           <span className="font-semibold">Seats Booked:</span>{" "}
           {booking.seatsBooked}
         </p>
+
         <p>
           <span className="font-semibold">Booking Time:</span>{" "}
           {new Date(booking.bookingTime).toLocaleString()}
@@ -58,6 +62,7 @@ const ConfirmationPage = () => {
         >
           Back to Events
         </button>
+
       </div>
     </div>
   );

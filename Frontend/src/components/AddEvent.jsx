@@ -19,25 +19,25 @@ const AddEvent = () => {
     e.preventDefault();
     try {
       await addEvent(form);
-      alert("Event added successfully!");
+      alert("✅ Event added successfully!");
       navigate("/");
     } catch (err) {
       console.error(err);
-      alert("Failed to add event. Try again.");
+      alert("❌ Failed to add event. Try again.");
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-      <div className="w-full max-w-md bg-white border border-gray-200 rounded-2xl shadow-md p-6">
-        <h2 className="text-2xl font-semibold text-gray-800 text-center mb-6">
-          Add New Event
+    <div className="min-h-screen flex items-center justify-center bg-black text-gray-200 px-4">
+      <div className="w-full max-w-md bg-gray-900 border border-gray-800 rounded-2xl shadow-lg p-6">
+        <h2 className="text-2xl font-bold text-center text-teal-400 mb-6">
+          ➕ Add New Event
         </h2>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Event Name */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-300 mb-1">
               Event Name
             </label>
             <input
@@ -47,13 +47,13 @@ const AddEvent = () => {
               onChange={handleChange}
               placeholder="e.g. Music Concert"
               required
-              className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400 focus:outline-none"
+              className="w-full p-2 border border-gray-700 rounded-md bg-gray-800 text-gray-100 placeholder-gray-500 focus:ring-2 focus:ring-teal-500 focus:outline-none"
             />
           </div>
 
           {/* Location */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-300 mb-1">
               Location
             </label>
             <input
@@ -63,13 +63,13 @@ const AddEvent = () => {
               onChange={handleChange}
               placeholder="e.g. Delhi, India"
               required
-              className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400 focus:outline-none"
+              className="w-full p-2 border border-gray-700 rounded-md bg-gray-800 text-gray-100 placeholder-gray-500 focus:ring-2 focus:ring-teal-500 focus:outline-none"
             />
           </div>
 
           {/* Total Seats */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-300 mb-1">
               Total Seats
             </label>
             <input
@@ -79,13 +79,13 @@ const AddEvent = () => {
               onChange={handleChange}
               placeholder="e.g. 100"
               required
-              className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400 focus:outline-none"
+              className="w-full p-2 border border-gray-700 rounded-md bg-gray-800 text-gray-100 placeholder-gray-500 focus:ring-2 focus:ring-teal-500 focus:outline-none"
             />
           </div>
 
           {/* Date */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-300 mb-1">
               Date
             </label>
             <input
@@ -94,13 +94,13 @@ const AddEvent = () => {
               value={form.date}
               onChange={handleChange}
               required
-              className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400 focus:outline-none"
+              className="w-full p-2 border border-gray-700 rounded-md bg-gray-800 text-gray-100 focus:ring-2 focus:ring-teal-500 focus:outline-none"
             />
           </div>
 
           {/* Description */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-300 mb-1">
               Description (optional)
             </label>
             <textarea
@@ -108,7 +108,7 @@ const AddEvent = () => {
               value={form.description}
               onChange={handleChange}
               placeholder="Brief details about the event..."
-              className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400 focus:outline-none resize-none"
+              className="w-full p-2 border border-gray-700 rounded-md bg-gray-800 text-gray-100 placeholder-gray-500 focus:ring-2 focus:ring-teal-500 focus:outline-none resize-none"
               rows={3}
             ></textarea>
           </div>
@@ -118,13 +118,13 @@ const AddEvent = () => {
             <button
               type="button"
               onClick={() => navigate("/")}
-              className="px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 transition"
+              className="px-4 py-2 bg-gray-800 text-gray-300 rounded-md hover:bg-gray-700 transition"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition"
+              className="px-5 py-2 bg-teal-600 text-white rounded-md hover:bg-teal-700 transition"
             >
               Save Event
             </button>
